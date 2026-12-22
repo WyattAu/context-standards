@@ -2,7 +2,7 @@
 
 VOICE ?= $(HOME)/dev/src/standards/scripts/voice-lint.py
 
-.PHONY: help lint audit ci
+.PHONY: help lint audit test ci
 
 help:
 	@echo "lint      - voice-lint --strict over all Markdown"
@@ -15,4 +15,7 @@ lint:
 audit:
 	python3 scripts/context-audit.py --adoption
 
-ci: lint
+ci: lint test
+
+test:
+	@bash scripts/tests/test-context-audit.sh
